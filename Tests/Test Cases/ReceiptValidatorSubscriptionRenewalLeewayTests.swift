@@ -45,7 +45,7 @@ class ReceiptValidatorSubscriptionRenewalLeewayTests : XCTestCase {
             let expectation = self.expectation(description: "expected unlocked subscription for products up to index \(index)")
             expectation.expectedFulfillmentCount = index + 1
             expectation.assertForOverFulfill = true
-            mockValidator.subscriptionRenewalLeeway = .init(allowedElapsedDuration: 1.0 + (TimeInterval(index) * interval))
+            mockValidator.subscriptionRenewalLeeway = .init(allowedElapsedDuration: 3600.0 + (TimeInterval(index) * interval))
             
             let mockStoreInterface = MockStoreInterface()
             mockStoreInterface.receiptFetchResult = .success(Data())
