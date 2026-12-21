@@ -1,4 +1,7 @@
 # MerchantKit
+
+> **Fork status:** This is a maintained fork of [benjaminmayo/merchantkit](https://github.com/benjaminmayo/merchantkit), which was archived upstream in 2024. This fork keeps the library building with a Swift CI workflow (build + tests on macOS) and accepts fixes via pull request.
+
 A modern In-App Purchases management framework for iOS developers.
 
 `MerchantKit` dramatically simplifies the work indie developers have to do in order to add premium monetizable components to their applications. Track purchased products, offer auto-renewing subscriptions, restore transactions, and much more.
