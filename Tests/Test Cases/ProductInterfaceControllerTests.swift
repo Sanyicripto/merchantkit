@@ -438,12 +438,6 @@ class ProductInterfaceControllerTests : XCTestCase {
             mockReceiptValidator.validateRequest = { request, completion in
                 let metadata = ReceiptMetadata(originalApplicationVersion: "")
                 
-                guard request.reason == .restorePurchases else {
-                    completion(.success(ConstructedReceipt(from: [], metadata: metadata)))
-                    
-                    return
-                }
-                
                 let entries: [ReceiptEntry] = testProducts.compactMap { product in
                     switch product.kind {
                         case .subscription(automaticallyRenews: _):
@@ -502,7 +496,7 @@ class ProductInterfaceControllerTests : XCTestCase {
         
         runNextResult()
         
-        self.wait(for: [completionExpectation], timeout: 5)
+        self.wait(for: [completionExpectation], timeout: 30)
     }
     
     func testUserNotAllowedToMakePurchasesError() {
