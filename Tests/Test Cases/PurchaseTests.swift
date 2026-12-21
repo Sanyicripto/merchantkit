@@ -7,7 +7,7 @@ class PurchaseTests : XCTestCase {
     func testMatchingSubscriptionPeriod() {
         guard #available(iOS 11.2, *) else { return }
         
-        let expectations: [(SKProduct.PeriodUnit, SubscriptionPeriod.Unit)] = [
+        let expectations: [(SKProduct.PeriodUnit, MerchantKit.SubscriptionPeriod.Unit)] = [
             (.day, .day),
             (.week, .week),
             (.month, .month),
@@ -31,7 +31,7 @@ class PurchaseTests : XCTestCase {
                     default: isRecurring = false
                 }
                 
-                let period = SubscriptionPeriod(unit: expectation.1, unitCount: numberOfUnits)
+                let period = MerchantKit.SubscriptionPeriod(unit: expectation.1, unitCount: numberOfUnits)
                 let duration = SubscriptionDuration(period: period, isRecurring: isRecurring)
                 
                 XCTAssertEqual(terms!.duration, duration)
