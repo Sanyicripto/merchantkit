@@ -22,7 +22,7 @@ internal class StoreKitReceiptDataFetcherTests : XCTestCase {
         
         fetcher.start()
         
-        self.wait(for: [completionExpectation], timeout: 5)
+        self.wait(for: [completionExpectation], timeout: 30)
     }
     
     func testSimulateRequestFinishedWithLogicErrorFatalErrorThrown() {

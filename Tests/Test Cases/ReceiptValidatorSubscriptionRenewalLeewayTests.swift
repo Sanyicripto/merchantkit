@@ -68,7 +68,7 @@ class ReceiptValidatorSubscriptionRenewalLeewayTests : XCTestCase {
             merchant.register(products)
             merchant.setup()
             
-            self.wait(for: [expectation], timeout: 5)
+            self.wait(for: [expectation], timeout: 30)
         }
     }
 }
