@@ -90,12 +90,6 @@ class MerchantTaskProcedureTests : XCTestCase {
             let validator = MockReceiptValidator()
             validator.validateRequest = { request, completion in
                 let metadata = ReceiptMetadata(originalApplicationVersion: "1.0")
-
-                guard request.reason == .restorePurchases else {
-                    completion(.success(ConstructedReceipt(from: [], metadata: metadata)))
-                    
-                    return
-                }
                 
                 let entries = products.map { product in
                     ReceiptEntry(productIdentifier: product.identifier, expiryDate: nil)
